@@ -137,6 +137,7 @@ private slots:
 	void OnTemplateDoubleClicked(QTreeWidgetItem* pItem, int Column);
 	void OnAddCompat();
 	void OnDelCompat();
+	void OnCheckCompat();
 
 	void OnFilterTemplates()		{ LoadTemplates(); }
 	void OnAddTemplates();
@@ -192,6 +193,8 @@ protected:
 	void	SaveSettings();
 
 	void	LoadTemplates();
+	void	LoadCompat(bool bCheck, bool bResetChanges = false);
+	void	UpdateCompatStatus();
 
 	void	LoadIniSection();
 	bool	SaveIniSection();
@@ -210,6 +213,7 @@ protected:
 	int 	m_CompatLoaded;
 	bool	m_SettingsDirty;
 	void	ReloadDirtySettings();
+	QString m_UpdateTemplatesText;
 	QString m_NewPassword;
 	bool	m_MessagesChanged;
 	bool	m_WarnProgsChanged;
