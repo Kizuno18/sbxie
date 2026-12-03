@@ -16,7 +16,6 @@
 #include "../AddonManager.h"
 #include <QElapsedTimer>
 #include "../../../Sandboxie/core/drv/api_flags.h"
-#include <QUuid>
 #include <QSignalBlocker>
 
 
@@ -217,12 +216,9 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
 
     if (!Status.IsError() && pBox)
     {
-        if (m_bUseRandomName)
-        {
-            QString alias = field("boxNameAlias").toString().trimmed();
-            if (!alias.isEmpty())
-                pBox->SetText("BoxAlias", alias);
-        }
+        QString alias = field("boxNameAlias").toString().trimmed();
+        if (!alias.isEmpty())
+            pBox->SetText("BoxAlias", alias);
 
         // SharedTemplate
         QElapsedTimer timer;
@@ -1331,7 +1327,7 @@ void CSummaryPage::initializePage()
         m_pSummary->append(tr("\nThis Sandbox will be saved to: %1").arg(Location));
     }
 
-    if (((CNewBoxWizard*)wizard())->m_bUseRandomName)
+    if (field("useGuidName").toBool())
         m_pSummary->append(tr("\nThe actual sandbox name is: %1").arg(wizard()->field("boxName").toString()));
 
     if (field("autoRemove").toBool()) 
